@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thiệp Tốt Nghiệp Cinematic Level 10 - Dương Minh Hiếu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #020b1c, #000308 80%);
+      overflow: hidden;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* ===== SKY LAYERS ===== */
+    .stars, .fireflies, .meteors, .aurora, .clouds {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* Stars */
+    .stars::before, .stars::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 80px 120px, #fff, transparent),
+        radial-gradient(1px 1px at 200px 150px, #fff, transparent),
+        radial-gradient(2px 2px at 300px 80px, #fff, transparent),
+        radial-gradient(1px 1px at 400px 200px, #fff, transparent),
+        radial-gradient(2px 2px at 500px 300px, #fff, transparent),
+        radial-gradient(1px 1px at 700px 100px, #fff, transparent),
+        radial-gradient(2px 2px at 900px 250px, #fff, transparent);
+      background-repeat: repeat;
+      background-size: 1000px 500px;
+      animation: starsMove 260s linear infinite;
+      opacity: 0.7;
+    }
+
+    .stars::after {
+      animation-duration: 380s;
+      opacity: 0.4;
+    }
+
+    @keyframes starsMove {
+      from { transform: translateY(0); }
+      to { transform: translateY(-1500px); }
+    }
+
+    /* Fireflies */
+    .firefly {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #ffe066;
+      border-radius: 50%;
+      box-shadow: 0 0 14px 8px #ffe066;
+      animation: fly 16s linear infinite, glow 3s ease-in-out infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fly {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(120vw, -120vh); }
+    }
+
+    @keyframes glow {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* Meteors */
+    .meteor {
+      position: absolute;
+      width: 2px;
+      height: 140px;
+      background: linear-gradient(180deg, rgba(255,255,255,1), rgba(255,255,255,0));
+      opacity: 0.9;
+      transform: rotate(45deg);
+      animation: meteor 2.2s linear forwards;
+    }
+
+    @keyframes meteor {
+      from { transform: translate(-200px, -200px) rotate(45deg); opacity: 1; }
+      to { transform: translate(140vw, 140vh) rotate(45deg); opacity: 0; }
+    }
+
+    /* Aurora Borealis */
+    .aurora::before {
+      content: "";
+      position: absolute;
+      inset: -50% -50% 0 -50%;
+      background: linear-gradient(120deg,
+        rgba(0,255,255,0.25),
+        rgba(0,128,255,0.15),
+        rgba(128,0,255,0.2),
+        rgba(0,255,128,0.2)
+      );
+      filter: blur(80px);
+      animation: auroraMove 18s ease-in-out infinite alternate;
+      opacity: 0.7;
+    }
+
+    @keyframes auroraMove {
+      from { transform: translateX(-20%) rotate(0deg); }
+      to { transform: translateX(20%) rotate(3deg); }
+    }
+
+    /* Clouds */
+    .cloud {
+      position: absolute;
+      top: 10%;
+      width: 200px;
+      height: 60px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50px;
+      filter: blur(20px);
+      animation: cloudMove 120s linear infinite;
+    }
+
+    @keyframes cloudMove {
+      from { transform: translateX(-30%); }
+      to { transform: translateX(130%); }
+    }
+
+    /* ===== OCEAN + TIDE + REFLECTION ===== */
+    .ocean {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 58vh;
+      overflow: hidden;
+      background: linear-gradient(to top, #000510 0%, #001a3a 45%, transparent 100%);
+    }
+
+    .moon-reflection {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 180px;
+      height: 58vh;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.18), transparent 70%);
+      animation: shimmerMoon 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerMoon {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.7; }
+    }
+
+    .wave {
+      position: absolute;
+      bottom: 0;
+      width: 200%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%2300aaff" fill-opacity="0.3" d="M0,224L48,240C96,256,192,288,288,272C384,256,480,192,576,176C672,160,768,192,864,224C960,256,1056,288,1152,272C1248,256,1344,192,1392,160L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"/></svg>');
+      background-repeat: repeat-x;
+      background-size: 50% 100%;
+      animation: waveMove 22s linear infinite, tide 10s ease-in-out infinite;
+    }
+
+    .wave:nth-child(2) {
+      opacity: 0.5;
+      animation-duration: 32s, 14s;
+      bottom: 14px;
+    }
+
+    .wave:nth-child(3) {
+      opacity: 0.35;
+      animation-duration: 42s, 18s;
+      bottom: 28px;
+    }
+
+    @keyframes waveMove {
+      from { background-position-x: 0; }
+      to { background-position-x: -100%; }
+    }
+
+    @keyframes tide {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-28px); }
+    }
+
+    /* ===== CONTAINER & CARD ===== */
+    .container {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      position: relative;
+      width: 380px;
+      max-width: 95vw;
+      background: rgba(0, 25, 55, 0.45);
+      backdrop-filter: blur(24px);
+      border-radius: 30px;
+      box-shadow: 0 0 80px rgba(0, 220, 255, 0.45), inset 0 0 45px rgba(255, 255, 255, 0.12);
+      padding: 34px 26px 30px;
+      text-align: center;
+      border: 1px solid rgba(0, 220, 255, 0.4);
+      animation: floatCard 8s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, #00e5ff, #0044ff, #7f00ff, #00e5ff);
+      opacity: 0.45;
+      filter: blur(18px);
+      z-index: -1;
+    }
+
+    .graduation-hat {
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      font-size: 52px;
+      transform: rotate(-12deg);
+      text-shadow: 0 0 20px rgba(255, 255, 255, 1);
+      animation: hatFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes hatFloat {
+      0%, 100% { transform: translateY(0) rotate(-12deg); }
+      50% { transform: translateY(-10px) rotate(-8deg); }
+    }
+
+    /* ===== TEXT & EFFECTS ===== */
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      letter-spacing: 1.3px;
+      margin-top: 16px;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #bdf6ff, #4facfe, #7f9cff, #bdf6ff);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 8s linear infinite, blink 4s ease-in-out infinite, glowText 4.5s ease-in-out infinite;
+      text-shadow: 0 0 26px rgba(140, 220, 255, 1);
+    }
+
+    @keyframes shimmer {
+      to { background-position: 300% center; }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.92; }
+    }
+
+    @keyframes glowText {
+      0%, 100% { text-shadow: 0 0 26px rgba(140, 220, 255, 1); }
+      50% { text-shadow: 0 0 44px rgba(160, 240, 255, 1); }
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #c9f0ff;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(0, 200, 255, 0.8);
+    }
+
+    .info {
+      margin: 18px 0 22px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #e6f9ff;
+    }
+
+    .info span {
+      display: block;
+      color: #a8e6ff;
+      font-size: 14px;
+    }
+
+    .divider {
+      width: 70%;
+      height: 1px;
+      margin: 20px auto;
+      background: linear-gradient(to right, transparent, #7fd9ff, transparent);
+      box-shadow: 0 0 14px rgba(127, 217, 255, 1);
+    }
+
+    /* ===== QR SECTION ===== */
+    .qr-section {
+      margin-top: 20px;
+    }
+
+    .qr-section p {
+      font-size: 13px;
+      color: #c9f0ff;
+      margin-bottom: 12px;
+    }
+
+    .qr {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto;
+      border-radius: 18px;
+      background: #fff;
+      padding: 10px;
+      box-shadow: 0 0 34px rgba(0, 220, 255, 1);
+      animation: qrPulse 3.5s ease-in-out infinite, qrFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes qrPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 34px rgba(0, 220, 255, 1); }
+      50% { transform: scale(1.08); box-shadow: 0 0 52px rgba(0, 240, 255, 1); }
+    }
+
+    @keyframes qrFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .qr img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* ===== REFLECTION OF TEXT ON WATER ===== */
+    .reflection {
+      position: absolute;
+      top: calc(50% + 160px);
+      left: 50%;
+      transform: translateX(-50%) scaleY(-1);
+      opacity: 0.22;
+      filter: blur(3px);
+      pointer-events: none;
+      animation: reflectionWave 5s ease-in-out infinite;
+    }
+
+    .reflection .title {
+      animation: shimmer 8s linear infinite;
+    }
+
+    @keyframes reflectionWave {
+      0%, 100% { transform: translateX(-50%) scaleY(-1) skewX(0deg); }
+      50% { transform: translateX(-50%) scaleY(-1) skewX(3deg); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 360px) {
+      .card { padding: 26px 20px; }
+      .title { font-size: 28px; }
+      .qr { width: 120px; height: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="aurora"></div>
+  <div class="fireflies" id="fireflies"></div>
+  <div class="meteors" id="meteors"></div>
+  <div class="clouds" id="clouds"></div>
+
+  <div class="container">
+    <div class="card">
+      <div class="graduation-hat">🎓</div>
+
+      <div class="title">Dương Minh Hiếu</div>
+      <div class="subtitle">Graduation Night • Ocean Cinematic</div>
+
+      <div class="divider"></div>
+
+      <div class="info">
+        08 • 02 • 2026
+        <span>Time: 10:00</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="qr-section">
+        <p>Quét mã để xem thiệp online</p>
+        <div class="qr">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://duongminhhieu500-png.github.io/duongminhhieu.github.ios/" alt="QR Code">
+        </div>
+      </div>
+    </div>
+
+    <div class="reflection">
+      <div class="title">Dương Minh Hiếu</div>
+    </div>
+  </div>
+
+  <div class="ocean">
+    <div class="moon-reflection"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+
+  <script>
+    // Fireflies
+    const firefliesContainer = document.getElementById('fireflies');
+    const fireflyCount = 32;
+
+    for (let i = 0; i < fireflyCount; i++) {
+      const firefly = document.createElement('div');
+      firefly.classList.add('firefly');
+      const size = Math.random() * 3 + 2;
+      firefly.style.width = size + 'px';
+      firefly.style.height = size + 'px';
+      firefly.style.left = Math.random() * 100 + 'vw';
+      firefly.style.top = Math.random() * 100 + 'vh';
+      firefly.style.animationDuration = (Math.random() * 12 + 10) + 's, ' + (Math.random() * 4 + 2) + 's';
+      firefly.style.animationDelay = Math.random() * 12 + 's';
+      firefliesContainer.appendChild(firefly);
+    }
+
+    // Meteors
+    const meteorsContainer = document.getElementById('meteors');
+    function createMeteor() {
+      const meteor = document.createElement('div');
+      meteor.classList.add('meteor');
+      meteor.style.left = Math.random() * 100 + 'vw';
+      meteor.style.top = Math.random() * 40 + 'vh';
+      meteorsContainer.appendChild(meteor);
+      setTimeout(() => meteor.remove(), 2200);
+    }
+    setInterval(createMeteor, 4200);
+
+    // Clouds
+    const cloudsContainer = document.getElementById('clouds');
+    for (let i = 0; i < 6; i++) {
+      const cloud = document.createElement('div');
+      cloud.classList.add('cloud');
+      cloud.style.top = Math.random() * 30 + 'vh';
+      cloud.style.left = Math.random() * 100 + 'vw';
+      cloud.style.width = (Math.random() * 200 + 150) + 'px';
+      cloud.style.height = (Math.random() * 60 + 40) + 'px';
+      cloud.style.animationDuration = (Math.random() * 60 + 80) + 's';
+      cloudsContainer.appendChild(cloud);
+    }
+  </script>
+</body>
+</html>
